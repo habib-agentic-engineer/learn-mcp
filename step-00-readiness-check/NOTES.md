@@ -25,4 +25,4 @@
 
 1. What I learned: Nothing was new to me, the checks were just a revision of the topics.
 2. What was hard and how I got past it: Nothing was hard.
-3. What I will learn next on my own: (to be written)
+3. What I will learn next on my own: Depending on the steps, if there is something new i'll first learn it or if i've done it before i'll revise it on my own before doing anything.
