@@ -31,7 +31,7 @@ Didn't pass most of them? Work through chapters 12 to 15 of [The AI Agent Factor
 
 ## The seven checks
 
-                                                                                                                                                                                                                                                                                                                                              ### 1. Git and GitHub
+### 1. Git and GitHub
 
 **You're ready if you can** use [GitHub Desktop](https://desktop.github.com/download/) to fork a repo, clone your fork, read a diff before you accept it, commit a change, add a tag and push them. This bootcamp uses GitHub Desktop for your own Git work, beside Claude. Claude never commits or pushes here: that is your job, so a person reads every change before it reaches GitHub (see [How we work](../README.md#how-we-work-local-first-human-in-the-loop)).
 
