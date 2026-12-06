@@ -4,8 +4,8 @@
 
 | Tool | Version | OK? |
 | --- | --- | --- |
-| node | v24.16.0 | ❌ Needs 24.22.1 or later (upgrade pending) |
-| npm | 11.13.0 | ✅ |
+| node | v26.14.0 | ⚠️ Newer than the bootcamp's Node 24 LTS (24.22.1 or later). I chose to keep Node 26. If the MCP Inspector or Wrangler misbehave in a later step, I will switch to Node 24.23.0 |
+| npm | 11.21.3 | ✅ |
 | git | 2.54.0.windows.1 | ✅ |
 | wrangler (npx) | 4.171.0 | ✅ |
 
@@ -14,7 +14,7 @@
 | Check | Passed? | What I read |
 | --- | --- | --- |
 | 1. Git and GitHub | ✅ | Nothing. I also found and fixed an accidental edit to the bootcamp README before it was pushed |
-| 2. The terminal | ⏳ Waiting for the Node upgrade to 24.22.1 or later | Nothing |
+| 2. The terminal | ✅ (with Node 26.14.0 instead of the required Node 24 LTS, see above) | Nothing |
 | 3. Reading TypeScript | ✅ | Nothing. I had only half the reason for `await` right at first |
 | 4. HTTP, JSON and APIs | ✅ | Nothing |
 | 5. SQL basics | ✅ | Nothing |
