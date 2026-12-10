@@ -1,0 +1,18 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "learn-mcp-step-02",
+	"main": "src/index.ts",
+	// Must not be later than today in UTC. No nodejs_compat flag is needed.
+	"compatibility_date": "2026-12-07",
+	"kv_namespaces": [
+		{
+			// The notes live here, so every copy of the Worker sees the same notes.
+			// The code reads env.NOTES, so the binding name must stay NOTES.
+			// No "remote": true, so `wrangler dev` and the tests use a local,
+			// simulated KV instead of your live namespace. The id is only used
+			// when the Worker is deployed.
+			"binding": "NOTES",
+			"id": "ab41e7b4095b441cb43d72510535a934"
+		}
+	]
+}

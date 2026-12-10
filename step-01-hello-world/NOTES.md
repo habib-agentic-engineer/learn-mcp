@@ -47,4 +47,4 @@ Practice: (write your ten answers here, for example `1 B, 2 D, …`, before you 
 
 1. What I learned: how to deploy the worker on cloudflare and how to connect them with chatgpt and claude.ai
 2. What was hard and how I got past it: as a working nothing was hard in it or hurdle.
-3. What I will learn next on my own: I learned about wrangler, why are we using cloudflare at all.
+3. What I will learn next on my own: designing the mcp tools.
