@@ -1,0 +1,47 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "learn-mcp-step-07",
+	"main": "src/index.ts",
+	// Must not be later than today in UTC. No nodejs_compat flag is needed.
+	"compatibility_date": "2026-12-13",
+	// Better Auth imports "zod/v4" while the MCP SDK imports "zod". Bundled as two
+	// copies they crash at start-up ("ZodLazy is not a constructor"), so both
+	// names must resolve to the same copy.
+	"alias": {
+		"zod/v4": "zod"
+	},
+	"vars": {
+		// Deployed origin (no path). It is the OAuth issuer and the token audience is
+		// this + /mcp. .dev.vars overrides it locally. BETTER_AUTH_SECRET is a secret,
+		// not a var: set it with `wrangler secret put` (prompt 7).
+		"BETTER_AUTH_URL": "https://learn-mcp-step-07.habdevsworkers.workers.dev"
+	},
+	// Hyperdrive pools connections to the step-07 Neon database. It holds the
+	// app_connector login, so the Worker has no connection string of its own.
+	// Query caching is OFF for this config: the cache does not see the company
+	// setting, so it could hand one company another's rows.
+	// Local runs use CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE
+	// from the git-ignored .env (written by `npm run db:connector`).
+	"hyperdrive": [
+		{ "binding": "HYPERDRIVE", "id": "74388bd8be1b44719165c9025d80e4bf" },
+		// The enterprise company's own database, in its own Neon project. Only the
+		// tenant router uses it. Query caching is off here too.
+		{ "binding": "HYPERDRIVE_ENTERPRISE", "id": "f3aa64a7dad04e3d952efa6e27e3375b" }
+	],
+	// Company settings, cached under org:<orgId>:settings (src/settings.ts).
+	"kv_namespaces": [{ "binding": "SETTINGS_CACHE", "id": "c0a7291bc4bf40f7b19fc6f9ef5bebda" }],
+	"d1_databases": [
+		{
+			// Auth data only: users, sessions, companies, members and OAuth clients.
+			// Business data lives in Neon, reached through Hyperdrive above.
+			// The code reads env.DB, so the binding name must stay DB.
+			// No "remote": true, so dev and the tests use a local, simulated
+			// database. The id is only used when the Worker is deployed.
+			"binding": "DB",
+			"database_name": "learn-mcp-step-07-auth",
+			"database_id": "755fa31a-b770-4b61-966e-aa5183010cf3",
+			// Where `wrangler d1 migrations apply` finds the SQL files (prompt 4).
+			"migrations_dir": "migrations"
+		}
+	]
+}
